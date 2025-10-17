@@ -1,6 +1,6 @@
 # 🚀 Portfólio/Blog - Fernanda Mascheti
 
-Este projeto é uma landing page e blog desenvolvidos com o Next.js App Router, TypeScript e Tailwind CSS, seguindo o design da Fernanda Mascheti e consumindo uma API externa para o conteúdo das postagens.
+Este projeto é uma landing page e blog desenvolvidos com o Next.js, TypeScript e Tailwind CSS, seguindo o design da Fernanda Mascheti e consumindo uma API externa para o conteúdo das postagens.
 
 ---
 
