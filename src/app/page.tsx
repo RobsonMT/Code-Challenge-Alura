@@ -25,11 +25,14 @@ async function getPosts(page: string | number = 1): Promise<ApiResponse> {
   return res.json() as Promise<ApiResponse>;
 }
 
-export default async function HomePage({
-  searchParams,
-}: {
-  searchParams: { page?: string };
-}) {
+interface HomePageProps {
+  searchParams: {
+    page?: string;
+    [key: string]: string | string[] | undefined;
+  };
+}
+
+export default async function HomePage({ searchParams }: HomePageProps) {
   const currentPage = parseInt(searchParams.page || "1");
   const { posts, pagination } = await getPosts(currentPage);
 
@@ -52,7 +55,6 @@ export default async function HomePage({
         <p className="text-cyan-500 mb-2 font-bold text-sm">
           Olá, meu nome é Fernanda_
         </p>
-
         <h1
           id="intro-heading"
           className="text-5xl font-extrabold text-gray-800 font-chakra mb-4 tracking-tight"
@@ -85,7 +87,6 @@ export default async function HomePage({
               >
                 Minhas postagens
               </h2>
-
               <div className="relative">
                 <input
                   type="search"
@@ -103,7 +104,6 @@ export default async function HomePage({
                 />
               </div>
             </div>
-
             <div className="flex items-center space-x-2 mt-4 md:mt-0">
               <span className="text-gray-600 font-semibold text-sm">
                 Categorias:
@@ -119,13 +119,11 @@ export default async function HomePage({
               </button>
             </div>
           </div>
-
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {posts.map((post: Post) => (
               <PostCard key={post.id} post={post} />
             ))}
           </div>
-
           <div className="mt-12">
             <Pagination
               totalPages={pagination.totalPages}
